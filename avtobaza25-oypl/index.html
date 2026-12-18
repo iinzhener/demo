@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta property="og:title" content="Демо для AVTOBAZA25: ИИ-ассистент и каталог в Telegram">
+<meta property="og:description" content="Демо-прототип на открытых данных. Напишите ассистенту как ваш клиент и посмотрите, какую заявку получит менеджер.">
+<meta property="og:type" content="website">
+<meta name="description" content="Демо-прототип на открытых данных. Напишите ассистенту как ваш клиент и посмотрите, какую заявку получит менеджер.">
+
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо для AVTOBAZA25: ИИ-ассистент и каталог в Telegram</title>
+<meta name="claude:search" content="демо бот квиз кодовое слово AVTOBAZA25">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAFBFC,#0A0D18);--card:light-dark(#fff,#121729);--zone:light-dark(#EEF2FF,#161D36);--ink:light-dark(#0B0D12,#EEF1F8);--mute:light-dark(#5B6270,#9AA3B5);--line:light-dark(#E4E7EC,#262D45);--acc:light-dark(#1240E0,#6B8CFF);--chat:light-dark(#DCE5F5,#0F1426);--me:light-dark(#E1F6CB,#2B5278)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Arial,sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(28px,3.8vw,44px);line-height:1.06}h2{font-size:19px;margin-bottom:10px}
+main{max-width:1240px;margin:0 auto;padding:26px 18px 40px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.top{grid-column:1/-1}.top p{margin:8px 0 0;color:var(--mute);max-width:760px}
+.badge{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);background:var(--zone);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;height:min(760px,86vh);display:flex;flex-direction:column;position:relative;box-shadow:0 24px 60px -34px rgba(18,64,224,.45)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);background:var(--card)}
+.tabs button{border:0;background:none;color:var(--mute);font:600 14px Inter,sans-serif;padding:12px 4px;min-height:46px;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}
+.view{flex:1;display:flex;flex-direction:column;min-height:0}.view[hidden]{display:none}
+.hd{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.hd b{display:block;font-size:15px}.hd span{font-size:13px;color:var(--mute)}
+.hd button{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 10px;font:600 13px Inter,sans-serif;cursor:pointer;min-height:34px}
+.scroll{flex:1;overflow-y:auto;background:var(--chat);padding:14px}
+.post{background:var(--card);border-radius:14px;padding:12px 14px;white-space:pre-line;font-size:15px}
+.post .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:8px}
+.pbtn{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 15px Inter,sans-serif;padding:11px;cursor:pointer;min-height:44px}
+.cmh{font-size:13px;color:var(--mute);margin:14px 2px 6px}
+.getb{display:block;margin-top:6px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:600 14px Inter,sans-serif;padding:8px 12px;cursor:pointer;min-height:38px}
+.cm{background:var(--card);border-radius:12px;padding:7px 11px;font-size:14px;margin-bottom:6px}.cm b{color:var(--acc);margin-right:6px}.cm.bot b{color:#16a34a}
+form{display:flex;gap:8px;padding:10px 12px;background:var(--card);border-top:1px solid var(--line)}
+input,select{font:16px Inter,sans-serif;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+form input{flex:1}
+form button,.pri{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:0 16px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+#log{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;padding:8px 12px;border-radius:14px;white-space:pre-line;font-size:15px}
+.bot{background:var(--card);align-self:flex-start;border-bottom-left-radius:4px}
+.me{background:var(--me);align-self:flex-end;border-bottom-right-radius:4px}
+.typing{color:var(--mute);font-style:italic}
+.cards{display:grid;gap:6px;margin-top:6px;white-space:normal}
+.card{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.card b{display:block;font-size:14px}.card span{display:block;font-size:13px;color:var(--mute)}.card em{font-style:normal;font-weight:600;color:var(--acc);font-size:14px}.card i{display:block;font-style:normal;font-size:13px;font-weight:600;margin-top:4px}
+.file{display:flex;gap:10px;align-items:center;white-space:normal}.fi{width:42px;height:42px;border-radius:10px;background:#e5484d;color:#fff;display:grid;place-items:center;font:600 12px Inter;flex:none}
+.file b{display:block;font-size:14px}.file span{font-size:13px;color:var(--mute)}
+.fprev{white-space:normal;margin-top:6px;font-size:14px}.fprev summary{cursor:pointer;color:var(--acc);font-weight:600}.fprev ol{padding-left:18px;margin:6px 0}.fprev li span{color:var(--mute);font-size:13px}.fprev p{color:var(--mute);font-size:13px;margin:4px 0 0}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0;background:var(--card)}
+#chips button,#tries button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;font:14px Inter,sans-serif;cursor:pointer;min-height:40px;text-align:left}
+#chips button:hover,#tries button:hover,.card:hover,.acard:hover{border-color:var(--acc)}
+.appbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.appbar input{grid-column:1/-1}.appbar [hidden]{display:none}.appbar select,.appbar input{width:100%;font-size:15px;padding:9px 10px}
+#app-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
+.acard{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.acard .ph{align-self:flex-start;font-size:12px;font-weight:600;color:var(--acc);background:var(--zone);border-radius:999px;padding:2px 8px}
+.acard b{font-size:14px;line-height:1.3}.acard small{font-size:12px;color:var(--mute)}.acard em{font-style:normal;font-weight:600;color:var(--acc);font-size:14px}
+.empty{grid-column:1/-1;color:var(--mute);font-size:14px}
+.appfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:var(--card);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+#sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
+#sheet[hidden]{display:none}
+.sh{background:var(--card);width:100%;border-radius:20px 20px 0 0;padding:18px}.sh b{font-size:18px}.sh p{margin:6px 0;color:var(--mute);font-size:14px}.sh em{font-style:normal;font-weight:600;color:var(--acc);font-size:18px;display:block}
+.sh a{color:var(--acc);font-size:14px}.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.row button{min-height:44px;border-radius:12px;padding:0 14px;font:600 14px Inter,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.row .pri{border:0;background:var(--acc);color:#fff}
+aside{display:grid;gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+#tries{display:grid;gap:8px}
+#lead dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:10px 0}
+#lead dt{color:var(--mute);font-size:14px}#lead dd{margin:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.lh{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.lh span{font-size:12px;font-weight:600;color:var(--acc);background:var(--zone);padding:3px 9px;border-radius:999px}
+.lm{color:var(--mute);font-size:14px;margin:6px 0 0}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--zone);color:var(--acc);display:grid;place-items:center;font-weight:600}
+footer{grid-column:1/-1;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <span class="badge">Демо-прототип · AVTOBAZA25</span>
+    <h1>После квиза клиент не ждёт звонка — ассистент сразу показывает машины</h1>
+    <p>Ассистент в Telegram и WhatsApp задаёт те же вопросы, что ваш квиз, — тип, бюджет, пробег, — сразу показывает машины из ваших постов, отвечает про гарантию и порядок оплаты и передаёт вам готовую заявку. Каталог — прямо в Telegram.</p>
+  </div>
+
+  <section class="phone" aria-label="Телефон клиента">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-v="bot" aria-selected="true">Ассистент</button>
+      <button type="button" role="tab" data-v="app" aria-selected="false">Каталог</button>
+      <button type="button" role="tab" data-v="chan" aria-selected="false">Канал</button>
+    </div>
+
+    <div class="view" id="v-chan" hidden>
+      <div class="hd"><div class="av">AB</div><div><b id="chan-name"></b><span id="chan-subs"></span></div><button id="reset" type="button">Заново</button></div>
+      <div class="scroll">
+        <div class="post"><span id="post-text"></span><div class="meta"><span>пост-пример для демо</span><span id="post-views"></span></div></div>
+        <button class="pbtn" id="post-btn" type="button"></button>
+        <div class="cmh">Комментарии</div>
+        <div id="cms"></div>
+      </div>
+      <form id="cf"><input id="cq" autocomplete="off" placeholder="Комментарий…" aria-label="Комментарий"><button>↑</button></form>
+    </div>
+
+    <div class="view" id="v-bot">
+      <div class="hd"><div class="av">AB</div><div><b id="bot-name"></b><span>ассистент · Telegram и WhatsApp</span></div><button id="reset2" type="button">Заново</button></div>
+      <div class="scroll"><div id="log" aria-live="polite"></div></div>
+      <div id="chips"></div>
+      <form id="f"><input id="q" autocomplete="off" placeholder="Сообщение…" aria-label="Сообщение боту"><button>↑</button></form>
+    </div>
+
+    <div class="view" id="v-app" hidden>
+      <div class="hd"><div class="av">AB</div><div><b id="app-title"></b><span>приложение в Telegram</span></div></div>
+      <div class="appbar"><select id="app-country" aria-label="Страна"></select><select id="app-max" aria-label="Бюджет"></select><input id="app-q" placeholder="Марка или модель" aria-label="Поиск"></div>
+      <div class="scroll"><div id="app-list"></div></div>
+      <div class="appfoot"><span id="app-count"></span><button class="pri" id="app-pick" type="button">Подобрать под меня</button></div>
+    </div>
+    <div id="sheet" hidden></div>
+  </section>
+
+  <aside>
+    <div class="box"><h2>Попробуйте как клиент</h2><div id="tries"></div></div>
+    <div class="box"><h2>Что получает менеджер</h2><div id="lead"></div></div>
+    <div class="box"><h2>Как это работает</h2><ol class="steps"><li>Клиент пишет в Telegram или WhatsApp — ночью тоже, ассистент отвечает за секунды</li><li>Задаёт вопросы как ваш квиз: тип, бюджет, пробег, город</li><li>Сразу показывает подходящие машины и отвечает про гарантию и оплату</li><li>Каталог в приложении Telegram: машины из постов, кнопка «Хочу эту»</li><li>Вы получаете заявку с параметрами и выбранной машиной. Тот же ассистент работает в WhatsApp — в демо для наглядности показан Telegram.</li></ol></div>
+  </aside>
+
+  <footer>Демо-прототип от <a href="https://t.me/iinzhener">ИИнженер Kirill</a> на открытых данных из канала и сайта AVTOBAZA25 (avtobaza25.ru, t.me/AVTOBAZA_25). Не официальный сервис компании: цены и машины взяты из опубликованных постов и могли измениться. Пост с кодовым словом и файл — пример для демонстрации. Заявки из демо никуда не отправляются.</footer>
+</main>
+<script>window.CFG = {"channel": {"name": "AVTOBAZA25", "subs": "Telegram · Rutube 6 тыс."}, "botName": "AVTOBAZA25 · бот", "post": {"word": "НАДЁЖНЫЕ", "cta": "Получить подборку до 2 млн", "views": "пример", "text": "Нереально надёжные авто до 2 млн рублей 🇯🇵🇰🇷🇨🇳\nКупим, доставим, растаможим, отправим в ваш город. Гарантия 1 год.\n\nНапишите в комментариях «НАДЁЖНЫЕ» — пришлю подборку в личку."}, "magnet": {"title": "Надёжные авто до 2 млн", "sub": "PDF · машины из канала", "note": "В демо — машины из ваших постов, цены на дату поста. В работе бот присылает свежую подборку."}, "slots": [{"key": "model", "label": "Ищет", "parse": "text", "need": true, "rx": "(bmw|бмв|audi|ауди|mazda|мазд[а-я]*|toyota|тойот[а-я]*|haval|хавал|geely|джили|volkswagen|vw|фольксваген|kia|киа|hyundai|хендай|byd|changan|чанган|mercedes|мерседес|honda|хонд[а-я]*|suzuki|jimny|джимни|mitsubishi|delica|делик[а-я]*|skoda|шкод[а-я]*|golf|гольф|tiguan|тигуан|jetta|джетт[а-я]*|land cruiser|крузак|corolla|королл[а-я]*|yaris|ярис|camry|камри|rav4|рав ?4|harrier|харриер|prado|прадо|hilux|monjaro|монжаро|jolion|джолион|sportage|спортейдж|santa fe|санта фе|passat|пассат|niro|ниро|stepwgn|freed|фрид|tank|танк|zeekr|зикр|li auto|lixiang|лисян[а-я]*|lexus|лексус|nissan|ниссан|subaru|субару|кроссовер[а-я]*|седан[а-я]*|хэтчбек|минив[эе]н[а-я]*|внедорожник[а-я]*|пикап[а-я]*|электромобил[а-я]*|электро|гибрид[а-я]*|кей-кар|x[1-7]|q[3-8])", "ask": "Какую машину смотрите? Можно модель или просто тип: кроссовер, седан, минивэн.", "chips": ["Кроссовер", "Седан", "Минивэн", "Пока не знаю"]}, {"key": "budget", "label": "Бюджет", "parse": "budget", "need": true, "ask": "На какой бюджет под ключ ориентируетесь?", "chips": ["До 1,5 млн", "До 2 млн", "До 3 млн", "Больше 3 млн"]}, {"key": "mileage", "label": "Пробег", "parse": "choice", "need": true, "map": {"с пробегом": ["с пробег", "б/у", "бу ", "подерж"], "без пробега": ["без пробег", "нов"]}, "ask": "Машина с пробегом или без пробега?", "chips": ["С пробегом", "Без пробега"]}, {"key": "city", "label": "Город", "parse": "text", "need": true, "rx": "(москв[а-я]*|питер[а-я]*|спб|санкт-петербург[а-я]*|новосибирск[а-я]*|екатеринбург[а-я]*|краснодар[а-я]*|казан[а-я]*|владивосток[а-я]*|уссурийск[а-я]*|хабаровск[а-я]*|иркутск[а-я]*|красноярск[а-я]*|уф[аеуы]|самар[а-я]*|ростов[а-я]*|омск[а-я]*|томск[а-я]*|пермь|перми|тюмен[а-я]*|сочи|челябинск[а-я]*|нижн[а-я]* новгород[а-я]*|находк[а-я]*|бишкек[а-я]*)", "ask": "В какой город везём? Большая часть наших клиентов — в регионах.", "chips": ["Владивосток", "Москва", "Новосибирск", "Другой город"]}], "catalog": [{"id": 1, "title": "Haval Chitu 2022", "sub": "1.5T 150 л.с. · 36 тыс. км", "price": 1444000, "priceText": "1 444 000 ₽", "url": "https://t.me/AVTOBAZA_25/2451", "country": "Китай", "badge": "", "note": "", "tags": "хавал"}, {"id": 2, "title": "Peugeot 2008 2023", "sub": "1.2T 136 л.с. · 30 тыс. км", "price": 1399000, "priceText": "1 399 000 ₽", "url": "https://t.me/AVTOBAZA_25/2461", "country": "Китай", "badge": "", "note": "", "tags": ""}, {"id": 3, "title": "Kia Morning 2025", "sub": "1.0, 76 л.с. · 11 тыс. км", "price": 2150000, "priceText": "2 150 000 ₽", "url": "https://t.me/AVTOBAZA_25/2445", "country": "Корея", "badge": "", "note": "", "tags": "киа"}, {"id": 4, "title": "VW T-Roc 2025", "sub": "1.4T 150 л.с. · 90 км", "price": 2321000, "priceText": "2 321 000 ₽", "url": "https://t.me/AVTOBAZA_25/2429", "country": "Китай", "badge": "", "note": "", "tags": "фольксваген кроссовер"}, {"id": 5, "title": "Mercedes-Benz GLB180 2020", "sub": "1.3T 136 л.с. · 98 тыс. км", "price": 1975000, "priceText": "1 975 000 ₽", "url": "https://t.me/AVTOBAZA_25/2414", "country": "Китай", "badge": "", "note": "", "tags": "мерседес мерс"}, {"id": 6, "title": "VW Tiguan 2022", "sub": "1.6T 150 л.с. · 23 тыс. км · оценка 4,5", "price": 2590000, "priceText": "2 590 000 ₽", "url": "https://t.me/AVTOBAZA_25/2405", "country": "Япония", "badge": "", "note": "", "tags": "фольксваген тигуан кроссовер"}, {"id": 7, "title": "Audi Q2 L 2023", "sub": "1.4, 150 л.с. · 39 тыс. км", "price": 2370000, "priceText": "2 370 000 ₽", "url": "https://t.me/AVTOBAZA_25/2404", "country": "Китай", "badge": "", "note": "", "tags": "ауди"}, {"id": 8, "title": "Hyundai Avante 2022", "sub": "1.6, 123 л.с. · 75 тыс. км", "price": 1561000, "priceText": "1 561 000 ₽", "url": "https://t.me/AVTOBAZA_25/2396", "country": "Корея", "badge": "", "note": "", "tags": "хендай хёндай хюндай"}, {"id": 9, "title": "Kia K3 2022", "sub": "1.6, 123 л.с. · 54 тыс. км", "price": 1513000, "priceText": "1 513 000 ₽", "url": "https://t.me/AVTOBAZA_25/2387", "country": "Корея", "badge": "", "note": "", "tags": "киа"}, {"id": 10, "title": "VW Lavida 2023", "sub": "1.5, 110 л.с. · 20 тыс. км", "price": 1381000, "priceText": "1 381 000 ₽", "url": "https://t.me/AVTOBAZA_25/2376", "country": "Китай", "badge": "", "note": "", "tags": "фольксваген седан"}, {"id": 11, "title": "MINI Hatch 2019", "sub": "1.5, 136 л.с. · 124 тыс. км", "price": 1465000, "priceText": "1 465 000 ₽", "url": "https://t.me/AVTOBAZA_25/2367", "country": "Корея", "badge": "", "note": "", "tags": ""}, {"id": 12, "title": "Hyundai Sonata 2022", "sub": "2.0 · 14 тыс. км", "price": 1930000, "priceText": "1 930 000 ₽", "url": "https://t.me/AVTOBAZA_25/2358", "country": "Корея", "badge": "", "note": "", "tags": "хендай хёндай хюндай"}, {"id": 13, "title": "Mazda CX-3 2022", "sub": "1.5, 111 л.с. · 21 тыс. км", "price": 1730000, "priceText": "1 730 000 ₽", "url": "https://t.me/AVTOBAZA_25/2349", "country": "Япония", "badge": "", "note": "", "tags": "мазда кроссовер"}], "faq": [{"k": ["как заказать", "как купить", "с чего начать", "порядок", "договор"], "a": "Сначала заключаем договор: прописываем характеристики и бюджет. Дальше менеджер каждый день присылает варианты, а после прихода в порт Владивостока мы вывозим машину и передаём вам."}, {"k": ["гарант"], "a": "Работаем по договору, а ещё у нас гарантия 1 год на двигатель, батарею, трансмиссию и топливную систему."}, {"k": ["оплат", "платить", "сразу", "всю сумму", "частями", "предоплат", "аванс"], "a": "Всю сумму сразу платить не нужно: аванс, потом стоимость машины, потом таможня и взаиморасчёты. Инвойс оплачивается в течение 3 рабочих дней."}, {"k": ["дороже", "дешевле"], "a": "Можем купить дешевле вашего бюджета, но не дороже."}, {"k": ["страх"], "a": "Машина застрахована на каждом этапе доставки, пока вы не получите её в своём городе."}, {"k": ["срок", "сколько ехать", "когда приедет", "как долго", "сколько ждать"], "a": "Срок зависит от страны, аукциона, порта, расписания судов и таможни, поэтому одного для всех нет. Менеджер всегда скажет, на каком этапе ваша машина."}, {"k": ["доставк", "в мой город", "регион"], "a": "Большая часть наших клиентов — в регионах: передаём машину лично или через транспортную компанию в ваш город."}, {"k": ["русифик", "мочевин", "adblue"], "a": "После приезда во Владивосток можем сделать русификацию в специализированном сервисе и отключить мочевину."}, {"k": ["лизинг", "кредит"], "a": "Есть автокредит и лизинг — для новых машин и машин с пробегом из Кореи до 3 лет, для физлиц и компаний."}, {"k": ["учет", "гибдд"], "a": "Поставим машину на учёт в ГИБДД по нотариальной доверенности."}, {"k": ["провер", "осмотр"], "a": "Решение о покупке вы принимаете только после осмотра."}], "texts": {"greet": "Здравствуйте! Я ассистент AVTOBAZA25. Подберу машину из Японии, Кореи или Китая и передам менеджеру. Какой тип авто ищете?", "hello": "Здравствуйте! Держите подборку надёжных авто до 2 млн 👇", "found": "Вот что есть под ваш запрос из последних постов 👇 Нажмите на машину, если нравится:", "none": "Точно под этот запрос в последних постах нет — найдём под заказ. Пока посмотрите близкие варианты:", "askContact": "Оставьте номер телефона или ник в Telegram — менеджер проверит наличие и пришлёт точный расчёт.", "thanks": "Спасибо{name}! Передал заявку менеджеру со всеми деталями — он напишет вам в рабочее время. Если машина уйдёт, предложим похожую.", "after": "Заявка уже у менеджера. Если хотите что-то добавить — напишите, я передам.", "human": "Передам менеджеру — он напишет вам сам. Оставьте номер или ник в Telegram, чтобы не потеряться.", "clarify": "Понял вас.", "picked": "{car} — {price}. Хороший выбор, передам менеджеру: он проверит, свободна ли машина, и пришлёт отчёт и расчёт до вашего города."}, "starters": ["Седан до 1,6 млн", "Какая гарантия?", "Платить всё сразу?"], "tries": [["Кроссовер до 2,5 млн с пробегом, Новосибирск", "Написать боту ночью: «кроссовер до 2,5 млн»"], ["Нужно платить всю сумму сразу?", "Спросить, как платить"], ["app", "Открыть каталог в Telegram"], ["comment", "Дополнительно: кодовое слово «НАДЁЖНЫЕ» под постом"]], "currency": "rub", "curSign": "₽", "minBudget": 100000, "rates": {"usd": 80, "eur": 92, "cny": 11}, "app": {"title": "Каталог AVTOBAZA25", "budgets": [1500000, 2000000, 2500000, 3000000, 4000000]}};</script>
+<script>// Демо «Контур заявок» для Telegram: пост с кодовым словом → бот → каталог в приложении (Mini App) → заявка менеджеру.
+// Всё работает в браузере по данным из window.CFG. Ничего никуда не отправляется.
+{
+const C = window.CFG;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const low = s => String(s || "").toLowerCase().replace(/ё/g, "е");
+const fmt = n => Math.round(n).toLocaleString("ru-RU").replace(/,/g, " ");
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const WORD = low(C.post.word);
+const st = {};
+function fresh() { Object.assign(st, { slots: {}, miss: {}, shown: false, contact: "", name: "", log: [], asked: null, done: false, source: "", car: null, started: false, magnet: false, en: false, enNote: false }); }
+
+// ---------- разбор фраз ----------
+const RATES = C.rates || {};
+const CUR = [["usd",/(\$|usd|доллар|долл)/],["eur",/(€|eur|евро)/],["cny",/(юан|cny|¥)/],["krw",/(вон|krw|₩)/],["jpy",/(иен|йен|jpy)/],["aed",/(aed|дирх)/],["rub",/(₽|руб|rub)/]];
+function budget(t) {
+  const rx = /(\d[\d\s.,]*\d|\d)\s*(млн|миллион|million|mln|m(?![a-z²2])|тысяч|тыс|k(?![a-z])|к(?![а-я]))?/gi;
+  for (const m of t.matchAll(rx)) {
+    let n = parseFloat(m[1].replace(/\s/g, "").replace(",", "."));
+    if (!n) continue;
+    const u = low(m[2] || "");
+    if (/млн|миллион|million|mln|^m$/.test(u)) n *= 1e6; else if (/тыс|^k$|^к$/.test(u)) n *= 1e3;
+    if (n < (C.minBudget || 1000) || (!u && n > 1900 && n < 2100)) continue;
+    const cur = (CUR.find(([, r]) => r.test(t)) || [C.currency])[0];
+    const rate = cur === C.currency ? 1 : (RATES[cur] || 1);
+    return { value: n * rate, text: m[0].trim() + (cur !== C.currency && RATES[cur] ? ` ≈ ${fmt(n * rate)} ${C.curSign}` : "") };
+  }
+  return null;
+}
+function pick(t, map) { for (const [val, words] of Object.entries(map || {})) if (words.some(w => t.includes(w))) return val; return null; }
+const parsers = {
+  budget: t => budget(t),
+  choice: (t, s) => { const v = pick(t, s.map); return v ? { value: v, text: (s.show && s.show[v]) || v } : null; },
+  text: (t, s, raw) => {
+    if (t.length < 2 || /\+?\d[\d\s()-]{7,}\d|@\w{3,}/.test(t)) return null;
+    if (st.asked === s.key) return { value: t, text: raw.trim() };
+    const m = s.rx && String(raw).match(new RegExp(s.rx, "gi"));
+    return m ? { value: t, text: m.join(" ") } : null;
+  },
+};
+function readSlots(raw) {
+  const t = low(raw); const got = [];
+  for (const s of C.slots) {
+    if (st.slots[s.key]) continue;
+    const r = parsers[s.parse](t, s, raw);
+    if (r) { st.slots[s.key] = r; got.push(s.key); }
+  }
+  return got;
+}
+function readContact(raw) {
+  const ph = raw.match(/\+?\d[\d\s()-]{7,}\d/), tg = raw.match(/@[a-z0-9_]{4,}/i);
+  const c = (ph && ph[0]) || (tg && tg[0]) || "";
+  if (c) { st.contact = c; const nm = raw.replace(c, "").replace(/[,.:;]|меня зовут|телеграм|telegram|whatsapp|ватсап|номер|телефон/gi, " ").trim().split(/\s+/)[0]; if (nm && /^[А-ЯA-Z][а-яa-z-]{1,}$/.test(nm)) st.name = nm; }
+  return !!c;
+}
+function faq(raw) {
+  const t = low(raw);
+  const hit = C.faq.map(f => [f, f.k.filter(k => t.includes(k)).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  return hit.length ? hit.filter(x => x[1] === hit[0][1]).slice(0, 2).map(x => x[0].a).join("\n\n") : null;
+}
+const STOP = new Set("до от за из в на и с по под ключ пока не знаю любой любая любое авто машину машина машины хочу нужен нужна нужно ищу смотрю что нибудь млн тыс руб рублей".split(" "));
+function filterCat(list, f) {
+  const words = low(f.q).split(/[^a-zа-я0-9-]+/).filter(w => w.length >= 2 && !STOP.has(w));
+  return list.filter(it =>
+    (!f.country || it.country === f.country) &&
+    (!f.max || it.price == null || it.price <= f.max * 1.1) &&
+    (!words.length || words.some(w => low(it.title + " " + (it.sub || "") + " " + (it.tags || "")).includes(w))));
+}
+function matches() {
+  const f = { max: st.slots.budget && st.slots.budget.value, country: st.slots.country && st.slots.country.value !== "Не важно" ? st.slots.country.value : "", q: st.slots.model ? st.slots.model.text : "" };
+  let list = filterCat(C.catalog, f);
+  if (!list.length && f.q) list = filterCat(C.catalog, { ...f, q: "" });
+  if (f.max) list.sort((a, z) => Math.abs((a.price ?? 1e15) - f.max) - Math.abs((z.price ?? 1e15) - f.max));
+  return list.slice(0, 3);
+}
+const nextSlot = () => C.slots.find(s => s.need && !st.slots[s.key]);
+const thanks = () => C.texts.thanks.replace("{name}", st.name ? ", " + st.name : "");
+
+function carCards(list, act) {
+  return `<div class="cards">${list.map(it => `<button type="button" class="card" data-id="${esc(it.id)}">
+    <b>${esc(it.title)}</b><span>${esc(it.sub || "")}</span><em>${esc(it.priceText || "")}</em>${act ? `<i>${esc(act)}</i>` : ""}</button>`).join("")}</div>`;
+}
+function magnetCard() {
+  const items = C.magnet.items || C.catalog.slice().sort((a, z) => (a.price ?? 1e15) - (z.price ?? 1e15)).slice(0, 5).map(it => [it.title + " — " + (it.priceText || ""), it.sub || ""]);
+  return `<div class="file"><div class="fi">PDF</div><div><b>${esc(C.magnet.title)}</b><span>${esc(C.magnet.sub)}</span></div></div>
+  <details class="fprev"><summary>Открыть файл</summary><ol>${items.map(([a, b]) => `<li><b>${esc(a)}</b>${b ? `<br><span>${esc(b)}</span>` : ""}</li>`).join("")}</ol>
+  <p>${esc(C.magnet.note)}</p></details>`;
+}
+
+function reply(raw) {
+  const out = [];
+  if (!st.enNote && !/[а-яё]/i.test(raw) && /[a-z]{3,}/i.test(raw) && !/^\/?start|^@|^\+?\d/i.test(raw.trim())) {
+    st.enNote = true; st.en = true;
+    out.push("Hi! In the live version I reply in English and other languages your clients write in. This demo is set up in Russian, so I'll continue in Russian below 👇");
+  }
+  if (st.done) { out.push(C.texts.after); return out; }
+  const hasC = readContact(raw);
+  if (st.shown && hasC) { st.done = true; out.push(thanks()); return out; }
+  const f = faq(raw);
+  const got = readSlots(raw);
+  if (st.asked && st.asked !== "contact" && !got.includes(st.asked) && !f && !hasC && !st.slots[st.asked]) {
+    st.miss[st.asked] = (st.miss[st.asked] || 0) + 1;
+    if (st.miss[st.asked] >= 2) { st.slots[st.asked] = { value: null, text: raw.trim() }; got.push(st.asked); }
+  }
+  if (f) out.push(f);
+  if (/менеджер|человек|позвон|оператор|живой/.test(low(raw)) && !f) out.push(C.texts.human);
+  if (!st.shown && !nextSlot()) {
+    const m = matches(); st.shown = true;
+    out.push({ html: (m.length ? C.texts.found : C.texts.none) + carCards(m.length ? m : C.catalog.slice(0, 2), "Хочу эту") });
+    if (st.contact) { st.done = true; out.push(thanks()); }
+    else { out.push(C.texts.askContact); st.asked = "contact"; }
+  } else if (!st.shown) {
+    const n = nextSlot();
+    st.asked = n.key; out.push(got.length || f || out.length ? n.ask : (hasC ? "Записал ваш контакт." : C.texts.clarify) + " " + n.ask); chips(n.chips);
+  } else if (!f && !hasC) out.push(C.texts.askContact);
+  return out;
+}
+
+// ---------- интерфейс ----------
+let busy = false;
+function view(v) {
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+  document.querySelectorAll(".view").forEach(x => x.hidden = x.id !== "v-" + v);
+  if (v === "bot") $("#log").scrollTop = 1e9;
+}
+function bubble(who, content) {
+  const d = document.createElement("div");
+  d.className = "msg " + who;
+  if (content && content.html) d.innerHTML = content.html; else d.textContent = content;
+  $("#log").append(d); $("#log").scrollTop = 1e9;
+}
+function chips(list) { $("#chips").innerHTML = (list || []).map(c => `<button type="button">${esc(c)}</button>`).join(""); }
+async function botSay(list) {
+  const typing = document.createElement("div"); typing.className = "msg bot typing"; typing.textContent = "печатает…";
+  $("#log").append(typing); $("#log").scrollTop = 1e9;
+  await wait(650 + Math.random() * 500); typing.remove();
+  for (const r of list) { bubble("bot", r); await wait(300); }
+  lead();
+}
+async function start(src) {     // человек пришёл по кодовому слову
+  if (st.started) { view("bot"); return; }
+  st.started = true; st.source = src; st.magnet = true;
+  view("bot"); bubble("me", "/start " + C.post.word);
+  const n = nextSlot(); st.asked = n.key;
+  await botSay([C.texts.hello, { html: magnetCard() }, n.ask]); chips(n.chips);
+}
+async function send(text) {
+  text = String(text || "").trim(); if (!text || busy) return;
+  busy = true; chips([]);
+  if (!st.started) { st.started = true; st.source = st.source || "написал боту сам"; }
+  bubble("me", text); st.log.push(text); $("#q").value = "";
+  await botSay(reply(text));
+  busy = false;
+}
+async function want(id) {     // «Хочу эту» из каталога или из подборки
+  const it = C.catalog.find(x => String(x.id) === String(id)); if (!it || busy) return;
+  busy = true; st.car = it; st.shown = true; st.started = true; st.source = st.source || "каталог в приложении";
+  view("bot"); bubble("me", "Хочу: " + it.title); st.log.push("Хочу: " + it.title);
+  if (st.contact) { st.done = true; await botSay([thanks()]); }
+  else { st.asked = "contact"; await botSay([C.texts.picked.replace("{car}", it.title).replace("{price}", it.priceText || "цена по запросу"), C.texts.askContact]); }
+  busy = false;
+}
+async function comment() {
+  const t = $("#cq").value.trim(); if (!t) return;
+  const li = document.createElement("div"); li.className = "cm"; li.innerHTML = `<b>Вы</b> ${esc(t)}`; $("#cms").append(li); $("#cq").value = "";
+  await wait(700);
+  const r = document.createElement("div"); r.className = "cm bot";
+  if (low(t).includes(WORD)) {
+    r.innerHTML = `<b>${esc(C.botName)}</b> ${esc(C.magnet.title)} готова — заберите в личке 👇<button type="button" class="getb">Забрать в боте</button>`; $("#cms").append(r);
+  } else { r.innerHTML = `<b>${esc(C.botName)}</b> Напишите «${esc(C.post.word)}» — пришлю подборку в личку`; $("#cms").append(r); }
+}
+
+// каталог (Mini App)
+const flt = { country: "", max: 0, q: "" };
+function drawApp() {
+  const list = filterCat(C.catalog, flt);
+  $("#app-list").innerHTML = list.length ? list.map(it => `<button type="button" class="acard" data-id="${esc(it.id)}">
+    <span class="ph">${esc(it.badge || it.country || "")}</span><b>${esc(it.title)}</b><small>${esc(it.sub || "")}</small><em>${esc(it.priceText || "")}</em></button>`).join("")
+    : `<p class="empty">Под эти фильтры ничего нет. Менеджер найдёт под заказ — нажмите «Подобрать под меня».</p>`;
+  $("#app-count").textContent = list.length + " из " + C.catalog.length;
+}
+function sheet(id) {
+  const it = C.catalog.find(x => String(x.id) === String(id)); if (!it) return;
+  $("#sheet").innerHTML = `<div class="sh"><b>${esc(it.title)}</b><p>${esc(it.sub || "")}</p><em>${esc(it.priceText || "")}</em>
+    ${it.note ? `<p class="lm">${esc(it.note)}</p>` : ""}
+    ${/^https:\/\//.test(it.url || "") ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">Пост в канале</a>` : ""}
+    <div class="row"><button type="button" class="pri" data-want="${esc(it.id)}">Хочу эту — к менеджеру</button><button type="button" data-close>Закрыть</button></div></div>`;
+  $("#sheet").hidden = false;
+}
+
+function lead() {
+  const rows = [];
+  if (st.source) rows.push(["Откуда", st.source]);
+  if (st.magnet) rows.push(["Получил файл", C.magnet.title]);
+  C.slots.filter(s => st.slots[s.key]).forEach(s => rows.push([s.label, st.slots[s.key].text]));
+  if (st.car) rows.push(["Выбрал авто", st.car.title + " · " + (st.car.priceText || "")]);
+  if (st.name) rows.push(["Имя", st.name]);
+  if (st.contact) rows.push(["Контакт", st.contact]);
+  if (st.en) rows.push(["Язык", "клиент писал по-английски — в рабочей версии бот отвечает на его языке"]);
+  $("#lead").innerHTML = rows.length ? `
+    <div class="lh"><b>${st.done ? "Новая заявка → менеджеру" : "Заявка собирается…"}</b><span>${st.done ? "передана" : "в процессе"}</span></div>
+    <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    ${st.log[0] ? `<p class="lm">Первое сообщение: «${esc(st.log[0])}»</p>` : ""}
+    ${st.done ? "" : `<p class="lm">Если клиент замолчит, бот сам напомнит о себе через день.</p>`}`
+    : `<p class="lm">Напишите ассистенту как клиент или откройте каталог — здесь появится заявка, которую получит менеджер.</p>`;
+}
+function reset() {
+  fresh(); busy = false;
+  $("#log").innerHTML = ""; $("#cms").innerHTML = ""; bubble("bot", C.texts.greet); chips(C.starters); lead(); view("bot");
+}
+
+// разметка из конфига
+$("#chan-name").textContent = C.channel.name; $("#chan-subs").textContent = C.channel.subs;
+$("#post-text").textContent = C.post.text; $("#post-views").textContent = C.post.views;
+$("#post-btn").textContent = C.post.cta;
+$("#bot-name").textContent = C.botName;
+$("#app-title").textContent = C.app.title;
+const COUNTRIES = [...new Set(C.catalog.map(x => x.country).filter(Boolean))];
+$("#app-country").innerHTML = `<option value="">Все страны</option>` + COUNTRIES.map(c => `<option>${esc(c)}</option>`).join("");
+if (COUNTRIES.length < 2) { $("#app-country").hidden = true; $("#app-max").style.gridColumn = "1/-1"; }
+$("#app-max").innerHTML = `<option value="0">Любой бюджет</option>` + C.app.budgets.map(b => `<option value="${b}">до ${fmt(b / 1e6)} млн ₽</option>`).join("");
+$("#tries").innerHTML = C.tries.map(t => `<button type="button" data-try="${esc(t[0])}">${esc(t[1])}</button>`).join("");
+
+// события
+document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { view(b.dataset.v); if (b.dataset.v === "app") drawApp(); } });
+$("#post-btn").addEventListener("click", () => start("кнопка под постом «" + C.post.word + "»"));
+$("#cf").addEventListener("submit", e => { e.preventDefault(); comment(); });
+$("#cms").addEventListener("click", e => { if (e.target.classList.contains("getb")) start("кодовое слово «" + C.post.word + "» в комментарии"); });
+$("#f").addEventListener("submit", e => { e.preventDefault(); send($("#q").value); });
+$("#chips").addEventListener("click", e => { if (e.target.tagName === "BUTTON") send(e.target.textContent); });
+$("#log").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) want(c.dataset.id); const a = e.target.closest("[data-open-app]"); if (a) { view("app"); drawApp(); } });
+$("#reset2").addEventListener("click", reset);
+$("#app-country").addEventListener("change", e => { flt.country = e.target.value; drawApp(); });
+$("#app-max").addEventListener("change", e => { flt.max = +e.target.value; drawApp(); });
+$("#app-q").addEventListener("input", e => { flt.q = e.target.value.trim(); drawApp(); });
+$("#app-list").addEventListener("click", e => { const c = e.target.closest(".acard"); if (c) sheet(c.dataset.id); });
+$("#app-pick").addEventListener("click", () => { st.source = st.source || "каталог в приложении"; view("bot"); if (!st.started) start("каталог → «Подобрать под меня»"); });
+$("#sheet").addEventListener("click", e => { if (e.target.dataset.want) { $("#sheet").hidden = true; want(e.target.dataset.want); } if ("close" in e.target.dataset || e.target === $("#sheet")) $("#sheet").hidden = true; });
+$("#tries").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return; reset();
+  const t = b.dataset.try;
+  if (t === "comment") { view("chan"); $("#cq").value = C.post.word; comment(); }
+  else if (t === "app") { view("app"); drawApp(); }
+  else send(t);
+});
+$("#reset").addEventListener("click", reset);
+reset();
+}
+</script>
+</body>
+</html>

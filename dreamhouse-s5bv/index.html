@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta property="og:title" content="Демо для DreamHouse: ИИ-ассистент для заявок">
+<meta property="og:description" content="Демо-прототип на открытых данных. Напишите ассистенту как ваш клиент и посмотрите, какую заявку получит менеджер.">
+<meta property="og:type" content="website">
+<meta name="description" content="Демо-прототип на открытых данных. Напишите ассистенту как ваш клиент и посмотрите, какую заявку получит менеджер.">
+
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо для DreamHouse: ИИ-ассистент для заявок</title>
+<meta name="claude:search" content="Демо-прототип чата для агентства недвижимости на Северном Кипре: подбирает объекты по бюджету в фунтах, отвечает про ВНЖ, рассрочку и расходы, записывает на ознакомительный тур.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAFBFC,#0A0D18);--card:light-dark(#fff,#121729);--zone:light-dark(#EEF2FF,#161D36);--ink:light-dark(#0B0D12,#EEF1F8);--mute:light-dark(#5B6270,#9AA3B5);--line:light-dark(#E4E7EC,#262D45);--acc:light-dark(#1240E0,#6B8CFF);--onacc:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Arial,sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05}
+h2{font-size:20px;margin-bottom:10px}
+main{max-width:1240px;margin:0 auto;padding:28px 18px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.top p{margin:8px 0 0;color:var(--mute);max-width:640px}
+.badge{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);background:var(--zone);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;height:min(720px,82vh);box-shadow:0 20px 50px -30px rgba(18,64,224,.35)}
+.ph{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--acc);color:var(--onacc)}
+.ph i{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;font-weight:600}
+.ph b{display:block;font-size:15px}.ph span{font-size:13px;opacity:.85}
+.ph button{margin-left:auto;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:8px 12px;font:600 13px Inter,sans-serif;cursor:pointer;min-height:36px}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--zone)}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;white-space:pre-line;font-size:15px}
+.msg small{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
+.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:5px}
+.me{background:var(--acc);color:var(--onacc);align-self:flex-end;border-bottom-right-radius:5px}
+.typing{color:var(--mute);font-style:italic}
+.cards{display:grid;gap:8px;margin-top:8px;white-space:normal}
+.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--bg)}
+.card b{display:block;font-size:14px}.card span{display:block;font-size:13px;color:var(--mute)}.card em{font-style:normal;font-weight:600;color:var(--acc);font-size:14px}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0;background:var(--card)}
+#chips button,#tries button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;font:14px Inter,sans-serif;cursor:pointer;min-height:40px;text-align:left}
+#chips button:hover,#tries button:hover{border-color:var(--acc)}
+form{display:flex;gap:8px;padding:10px 12px 12px;background:var(--card)}
+#q{flex:1;font:16px Inter,sans-serif;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+form button{background:var(--acc);color:var(--onacc);border:0;border-radius:14px;padding:0 18px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+aside{display:grid;gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+#tries{display:grid;gap:8px}
+#lead dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:10px 0}
+#lead dt{color:var(--mute);font-size:14px}#lead dd{margin:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.lh{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.lh span{font-size:12px;font-weight:600;color:var(--acc);background:var(--zone);padding:3px 9px;border-radius:999px}
+.lm{color:var(--mute);font-size:14px;margin:6px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.facts div{background:var(--zone);border-radius:12px;padding:10px 12px}
+.facts b{display:block;font-family:"Inter Tight",sans-serif;font-size:22px;color:var(--acc)}.facts span{font-size:13px;color:var(--mute)}
+footer{grid-column:1/-1;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <span class="badge">Демо-прототип · DreamHouse, Северный Кипр</span>
+      <h1>Заявка ночью — подборка и запись на тур сразу</h1>
+      <p>Ассистент отвечает по вашему каталогу: бюджет в фунтах, евро или рублях, спальни, район. Рассказывает про ВНЖ, рассрочку и расходы, записывает на бесплатный тур и отдаёт менеджеру разобранную заявку.</p>
+    </div>
+  </div>
+
+  <section class="phone" aria-label="Чат с ассистентом">
+    <div class="ph"><i>D</i><div><b>Ассистент по недвижимости · демо</b><span>онлайн · отвечает за секунды</span></div><button id="reset" type="button">Заново</button></div>
+    <div id="log" aria-live="polite"></div>
+    <div id="chips"></div>
+    <form id="f"><input id="q" autocomplete="off" placeholder="Напишите как клиент…" aria-label="Сообщение"><button>Отправить</button></form>
+  </section>
+
+  <aside>
+    <div class="box"><h2>Попробуйте как клиент</h2><div id="tries"></div></div>
+    <div class="box"><h2>Что получает менеджер</h2><div id="lead"></div></div>
+    <div class="box"><h2>Что изменится</h2><div class="facts"><div><b>1–5 с</b><span>ответ клиенту ночью и в выходные</span></div><div><b>Тур</b><span>запись на ознакомительный тур прямо в чате</span></div><div><b>Jivo · WhatsApp</b><span>ставится в уже работающие каналы</span></div></div></div>
+  </aside>
+
+  <footer>Демо-прототип от <a href="https://t.me/iinzhener">ИИнженер Kirill</a> на открытых данных сайта propertynorthcyprus.ru. Не официальный сервис компании. Цены и наличие — как на сайте на 18.12.2026, могут измениться. Заявки из демо никуда не отправляются.</footer>
+</main>
+<script>window.CFG = {"currency": "gbp", "curSign": "£", "minBudget": 20000, "rates": {"eur": 0.85, "usd": 0.75, "rub": 0.0095}, "slots": [{"key": "goal", "label": "Цель", "parse": "choice", "map": {"для жизни": ["жить", "жизн", "для себя", "переезд", "семь", "для жизни", "пмж"], "инвестиция": ["инвест", "сдач", "сдавать", "аренд", "доход", "перепрод", "вложить"]}, "need": true, "ask": "Подбираете для жизни, для отдыха или как инвестицию под аренду?", "chips": ["Для жизни", "Инвестиция"]}, {"key": "budget", "label": "Бюджет", "parse": "budget", "need": true, "filter": {"field": "price", "op": "le", "slack": 1.25}, "ask": "Какой бюджет? Можно в фунтах, евро или рублях.", "chips": ["До £100 000", "До 150 тыс €", "До £300 000"]}, {"key": "beds", "label": "Спальни", "parse": "choice", "map": {"0": ["студи"], "1": ["1 спал", "одна спал", "одной спал", "однокомнат", "1-комн", "1 комн", "1+1", "1br", "1 bed"], "2": ["2 спал", "две спал", "двумя спал", "двухкомнат", "2-комн", "2 комн", "2+1", "2br", "2 bed"], "3": ["3 спал", "три спал", "тремя спал", "трехкомнат", "3-комн", "3 комн", "3+1", "3br", "3 bed"], "4": ["4 спал", "четыре спал", "4+1", "4br", "4 bed", "5 спал", "5+1"]}, "need": true, "filter": {"field": "beds", "op": "in"}, "show": {"0": "студия", "1": "1 спальня", "2": "2 спальни", "3": "3 спальни", "4": "4 и больше"}, "ask": "Сколько спален нужно?", "chips": ["Студия", "1 спальня", "2 спальни", "3 и больше"]}, {"key": "area", "label": "Район", "parse": "choice", "map": {"Кирения": ["кирени", "гирне", "алсанжак", "лапт", "эсентеп", "каршияк", "караагач"], "Фамагуста / Искеле": ["фамагуст", "искеле", "лонг бич", "long beach", "гечиткал"]}, "filter": {"field": "area", "op": "in"}}], "catalog": [{"title": "Студия 47 м² в спа-комплексе", "sub": "Лонг Бич / Искеле · 1300 м до пляжа", "priceText": "£72 000", "price": 72000, "beds": ["0", "1"], "area": "Фамагуста / Искеле", "url": "https://propertynorthcyprus.ru/property/studiya-47m2-balkon-8-m2-v-spa-komplekse-v-1300-metrah-ot-plyazha/"}, {"title": "Студия 41 м² от застройщика", "sub": "Лонг Бич · 1 км до песчаного пляжа", "priceText": "£96 000", "price": 96000, "beds": ["0", "1"], "area": "Фамагуста / Искеле", "url": "https://propertynorthcyprus.ru/property/studiya-41-m2-v-kilometre-ot-peschanogo-plyazha/"}, {"title": "Бунгало 2+1, 110 м²", "sub": "Алсанжак, Кирения", "priceText": "£99 000", "price": 99000, "beds": ["2"], "area": "Кирения", "url": "https://propertynorthcyprus.ru/property/krasivoe-bungalo-2-1-110-m2-v-alsandzhake/"}, {"title": "Апартаменты 1+1, 54 м², новостройка", "sub": "Искеле · 250 м до пляжа · бассейн, парковка", "priceText": "£110 000", "price": 110000, "beds": ["1"], "area": "Фамагуста / Искеле", "url": "https://propertynorthcyprus.ru/property/2-komnatnye-apartamenty-54-m2-v-250-metrah-ot-peschanogo-plyazha/"}, {"title": "Пентхаус 2+1, 78 м², терраса 54 м²", "sub": "Гечиткале, Фамагуста · новостройка", "priceText": "£156 000", "price": 156000, "beds": ["2"], "area": "Фамагуста / Искеле", "url": "https://propertynorthcyprus.ru/property/kvartira-penthouse-2-1-78-m2-c-terrasoj-54-m2-v-novom-krasivom-komplekse-v-gechitkale/"}, {"title": "Апартаменты 2+1, 120 м²", "sub": "Лонг Бич · 1 км до пляжа", "priceText": "£176 000", "price": 176000, "beds": ["2"], "area": "Фамагуста / Искеле", "url": "https://propertynorthcyprus.ru/property/3-komnatnye-apartamenty-120-m2-v-kilometre-ot-peschanogo-plyazha/"}, {"title": "Пентхаус 1+1, 53 м², новостройка", "sub": "Эсентепе, Кирения", "priceText": "£186 900", "price": 186900, "beds": ["1"], "area": "Кирения", "url": "https://propertynorthcyprus.ru/property/kvartira-1-1-penthouse-53-m2-s-v-novom-i-sovremennom-komplekse-v-esentepe/"}, {"title": "Вилла 3+1 в Каршияке", "sub": "Кирения · 515 м²", "priceText": "£220 000", "price": 220000, "beds": ["3"], "area": "Кирения", "url": "https://propertynorthcyprus.ru/property/villa-3-1-v-karshiyake-po-otlichnoj-cene/"}, {"title": "Пентхаус 2+1, 90 м², новостройка", "sub": "Лапта, Кирения", "priceText": "£239 500", "price": 239500, "beds": ["2"], "area": "Кирения", "url": "https://propertynorthcyprus.ru/property/kvartira-penthouse-2-1-90-m2-v-novom-komplekse-v-lapte/"}, {"title": "Двухуровневые апартаменты 3+1, 136,5 м²", "sub": "Кирения · 10 минут до моря", "priceText": "£255 000", "price": 255000, "beds": ["3"], "area": "Кирения", "url": "https://propertynorthcyprus.ru/property/4-komnatnye-dvuhurovnevye-apartamenty-136-5-m2-v-10-minutah-ot-morya/"}, {"title": "Дом-шале 3+1 с садом и бассейном", "sub": "Караагач, Кирения · 100 м²", "priceText": "£278 000", "price": 278000, "beds": ["3"], "area": "Кирения", "url": "https://propertynorthcyprus.ru/property/chetyrehkomnatnyj-dom-v-stile-shale-100-m2-s-terrasami-sadom-i-bassejnom-v-karaagache/"}, {"title": "Пентхаус 2+1, 100 м², новостройка", "sub": "Эсентепе, Кирения", "priceText": "£385 950", "price": 385950, "beds": ["2"], "area": "Кирения", "url": "https://propertynorthcyprus.ru/property/kvartira-2-1-100-m2-penthouse-v-novom-i-roskoshnom-komplekse-v-esentepe/"}, {"title": "Вилла 4+1, 410 м², 100 м от пляжа", "sub": "Кирения", "priceText": "£960 000", "price": 960000, "beds": ["4"], "area": "Кирения", "url": "https://propertynorthcyprus.ru/property/5-komnatnaya-villa-410-m2-v-100-metrah-ot-peschanogo-plyazha/"}], "faq": [{"k": ["тур", "приехать", "посмотреть вживую", "прилет", "показ"], "a": "Есть бесплатный ознакомительный тур: встретим в аэропорту, разместим в апартаментах и покажем объекты. Можно и онлайн — показ по видео или 3D-тур."}, {"k": ["внж", "вид на жительство", "резидент", "остаться жить"], "a": "ВНЖ дают за покупку жилья, цена и площадь не важны, в него можно включить семью. Первый ВНЖ — на год, потом продление до 3 лет. Документы подготовит команда по ВНЖ; детали подтвердит юрист."}, {"k": ["рассрочк", "частями", "ипотек"], "a": "У застройщиков есть беспроцентная рассрочка на строящиеся объекты, обычно до 5 лет; условия индивидуальные. Ипотека возможна в ряде случаев."}, {"k": ["расход", "налог", "комисси", "сколько ещё", "доп", "ндс", "титул"], "a": "На первичке к цене добавляются НДС 5% и перевод титула 3%; с мебелью и подключениями — около 10% дополнительно. Комиссия агентства: первичка 5–8%, вторичка 5%."}, {"k": ["оплат", "перевод", "крипт", "валют", "из росси", "swift"], "a": "Оплатить можно в любой валюте, в том числе криптовалютой — обмен агентство берёт на себя."}, {"k": ["удаленн", "дистанц", "не приезжая", "доверенн"], "a": "Купить можно удалённо: онлайн-показ, видеотур, сделка по доверенности."}, {"k": ["доход", "сдавать", "окупа", "управлен"], "a": "Агентство подбирает объекты под краткосрочную и долгосрочную аренду и берёт их в управление. По данным агентства, доходность — до 8% годовых в фунтах."}, {"k": ["медицин", "больниц", "врач"], "a": "Есть частные клиники хорошего уровня с разумными ценами; государственная медицина — для резидентов."}, {"k": ["часы", "график", "когда работ", "выходн"], "a": "Офисы работают в будни с 9 до 19 и в выходные с 11 до 17. Я на связи круглосуточно и передам заявку менеджеру."}, {"k": ["юрист", "проверк", "безопасн", "недостро"], "a": "Каждый объект проходит юридическую проверку, в команде есть свой юрист и переводчик."}], "texts": {"clarify": "Понял вас.", "none": "Точно под эти параметры в открытом каталоге сейчас нет, но вот что ближе всего:", "thanks": "Спасибо{name}! Передал заявку менеджеру — он напишет вам с подборкой. Обычно в течение рабочего дня.", "after": "Заявка уже у менеджера. Если вспомните что-то ещё — пишите сюда, добавлю в заявку.", "human": "Конечно, подключу менеджера. Чтобы он не переспрашивал, ответьте ещё на пару вопросов — займёт минуту.", "hello": "Здравствуйте! Я ассистент по недвижимости Северного Кипра. Подберу квартиру или виллу, расскажу про ВНЖ и рассрочку, запишу на бесплатный тур. Что ищете?", "found": "Подобрал из каталога:", "askContact": "Записать вас на бесплатный ознакомительный тур или прислать видеообзор этих объектов? Оставьте WhatsApp или Telegram и примерные даты."}, "starters": ["Хочу на море, 2 спальни", "Дают ли ВНЖ за покупку?", "Есть рассрочка?"], "tries": ["Ищу квартиру у моря для жизни до 150 тысяч евро, 2 спальни", "Инвестиция, студия до £100 000, Искеле", "Какие расходы сверху цены и можно ли платить из России?", "Расскажите про ознакомительный тур"], "en": {"slots": {"goal": {"map": {"для жизни": ["live", "living", "myself", "family", "relocat", "move", "home"], "инвестиция": ["invest", "rent", "rental", "income", "yield", "resale", "roi"]}, "show": {"для жизни": "to live in", "инвестиция": "investment"}, "ask": "Is it to live in, for holidays or as a rental investment?", "chips": ["To live in", "Investment"]}, "budget": {"ask": "What's your budget? Pounds, euros or dollars are fine.", "chips": ["Up to £100,000", "Up to €150k", "Up to £300,000"]}, "beds": {"map": {"0": ["studio"], "1": ["1 bed", "1-bed", "1br", "one bed", "1 bedroom", "1+1"], "2": ["2 bed", "2-bed", "2br", "two bed", "2 bedroom", "2+1"], "3": ["3 bed", "3-bed", "3br", "three bed", "3 bedroom", "3+1"], "4": ["4 bed", "4-bed", "4br", "four bed", "5 bed", "villa", "4+1"]}, "show": {"0": "studio", "1": "1 bedroom", "2": "2 bedrooms", "3": "3 bedrooms", "4": "4+ bedrooms"}, "ask": "How many bedrooms do you need?", "chips": ["Studio", "1 bedroom", "2 bedrooms", "3 or more"]}, "area": {"map": {"Кирения": ["kyrenia", "girne", "alsancak", "lapta", "esentepe", "karsiyaka", "karaagac"], "Фамагуста / Искеле": ["famagusta", "iskele", "long beach", "gecitkale"]}, "show": {"Кирения": "Kyrenia", "Фамагуста / Искеле": "Famagusta / Iskele"}}}, "catalog": [{"title": "Studio 47 m² in a spa complex", "sub": "Long Beach / Iskele · 1,300 m to the beach"}, {"title": "Studio 41 m² from the developer", "sub": "Long Beach · 1 km to a sandy beach"}, {"title": "Bungalow 2+1, 110 m²", "sub": "Alsancak, Kyrenia"}, {"title": "Apartment 1+1, 54 m², new build", "sub": "Iskele · 250 m to the beach · pool, parking"}, {"title": "Penthouse 2+1, 78 m², 54 m² terrace", "sub": "Gecitkale, Famagusta · new build"}, {"title": "Apartment 2+1, 120 m²", "sub": "Long Beach · 1 km to the beach"}, {"title": "Penthouse 1+1, 53 m², new build", "sub": "Esentepe, Kyrenia"}, {"title": "Villa 3+1 in Karsiyaka", "sub": "Kyrenia · 515 m²"}, {"title": "Penthouse 2+1, 90 m², new build", "sub": "Lapta, Kyrenia"}, {"title": "Duplex 3+1, 136.5 m²", "sub": "Kyrenia · 10 minutes to the sea"}, {"title": "Chalet 3+1 with garden and pool", "sub": "Karaagac, Kyrenia · 100 m²"}, {"title": "Penthouse 2+1, 100 m², new build", "sub": "Esentepe, Kyrenia"}, {"title": "Villa 4+1, 410 m², 100 m from the beach", "sub": "Kyrenia"}], "faq": [{"k": ["tour", "viewing", "visit", "come and see", "fly"], "a": "There's a free inspection tour: airport pickup, accommodation and property viewings. Online viewings by video or 3D tour are also possible."}, {"k": ["residen", "permit", "visa", "stay"], "a": "Buying a home gives you a residence permit regardless of price or size, and your family can be included. The first permit is for one year, then renewals up to 3 years. Our residency team prepares the documents; a lawyer confirms the details."}, {"k": ["instal", "payment plan", "mortgage", "pay in parts"], "a": "Developers offer interest-free instalments on off-plan properties, usually up to 5 years; terms are individual. Mortgages are possible in some cases."}, {"k": ["fee", "cost", "tax", "vat", "title", "commission", "extra"], "a": "For new builds add 5% VAT and 3% title transfer; with furniture and connections, about 10% on top. Agency commission: new builds 5–8%, resale 5%."}, {"k": ["pay", "transfer", "crypto", "currency"], "a": "You can pay in any currency, including crypto — the agency handles the exchange."}, {"k": ["remote", "without coming", "power of attorney"], "a": "You can buy remotely: online viewing, video tour and a deal by power of attorney."}, {"k": ["rental", "yield", "income", "manage"], "a": "The agency selects properties for short- and long-term rental and manages them. Per the agency, yields are up to 8% a year in pounds."}, {"k": ["hours", "open", "weekend"], "a": "Offices are open weekdays 9–19 and weekends 11–17. I'm available 24/7 and will pass your request to a manager."}, {"k": ["lawyer", "legal", "safe", "check"], "a": "Every property goes through a legal check; the team has its own lawyer and translator."}], "texts": {"clarify": "Got it.", "none": "Nothing in the open catalogue matches exactly, but these are the closest:", "thanks": "Thank you{name}! I've passed your request to a manager — they'll message you with a selection, usually within a business day.", "after": "Your request is already with the manager. If you think of anything else, write here and I'll add it.", "human": "Sure, I'll bring in a manager. Just a couple of quick questions first so they don't have to ask again.", "contactSaved": "I've saved your contact.", "hello": "Hello! I'm a North Cyprus real estate assistant. I can find you an apartment or villa, explain residency and payment plans, and book a free inspection tour. What are you looking for?", "found": "Here's what I found in the catalogue:", "askContact": "Shall I book you on a free inspection tour or send video reviews of these? Leave your WhatsApp or Telegram and rough dates."}, "starters": ["Sea view, 2 bedrooms", "Do you get residency when buying?", "Payment plans?"], "tries": ["Hi! Looking for a 2-bed near the sea in Kyrenia, up to £150,000"], "rx": {}}};</script>
+<script>// Демо-ассистент ИИнженер Kirill: чат на правилах по данным компании из window.CFG.
+// Ничего никуда не отправляет: заявка показывается на панели «Что получает менеджер».
+{
+const BASE = window.CFG;
+let C = BASE;
+// английский режим: если клиент пишет латиницей, ответы берутся из BASE.en
+function langCfg(lang) {
+  if (lang !== "en" || !BASE.en) return BASE;
+  const E = BASE.en, c = Object.assign({}, BASE);
+  c.texts = Object.assign({}, BASE.texts, E.texts);
+  c.slots = BASE.slots.map(s => Object.assign({}, s, (E.slots || {})[s.key] || {}));
+  c.catalog = BASE.catalog.map((it, i) => Object.assign({}, it, (E.catalog || [])[i] || {}));
+  c.faq = E.faq || BASE.faq; c.starters = E.starters || BASE.starters;
+  return c;
+}
+const isEn = t => !/[а-яё]/i.test(t) && /[a-z]{2,}/i.test(t);
+const UI = { ru: { bot: "ассистент · через ", sec: " с", typing: "печатает…" }, en: { bot: "assistant · ", sec: " s", typing: "typing…" } };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const low = s => String(s || "").toLowerCase().replace(/ё/g, "е");
+const st = { slots: {}, miss: {}, shown: false, contact: "", name: "", log: [], asked: null, done: false, lang: null };
+const fmt = n => Math.round(n).toLocaleString("ru-RU").replace(/,/g, " ");
+
+// ---------- разбор фраз ----------
+const RATES = C.rates || {};               // сколько единиц валюты компании в 1 единице другой валюты
+const CUR = [["aed",/(aed|дирх|дирам|dirham)/],["usd",/(\$|usd|доллар|долл|dollar)/],["eur",/(€|eur|евро)/],["gbp",/(£|gbp|фунт|pound)/],["rub",/(₽|руб|rub)/],["try",/(лир|try|lira)/]];
+function budget(t) {
+  const rx = /(\d[\d\s.,]*\d|\d)\s*(млн|миллион|million|mln|m(?![a-z²2])|тысяч|тыс|k(?![a-z])|к(?![а-я]))?/gi;
+  for (const m of t.matchAll(rx)) {
+    let s = m[1].replace(/\s/g, ""); s = /^\d{1,3}([.,]\d{3})+$/.test(s) ? s.replace(/[.,]/g, "") : s.replace(",", ".");
+    let n = parseFloat(s);
+    if (!n) continue;
+    const u = low(m[2] || "");
+    if (/млн|миллион|million|mln|^m$/.test(u)) n *= 1e6; else if (/тыс|^k$|^к$/.test(u)) n *= 1e3;
+    if (n < (C.minBudget || 1000) || (!u && n > 1900 && n < 2100)) continue;
+    const cur = (CUR.find(([, r]) => r.test(t)) || [C.currency])[0];
+    const rate = cur === C.currency ? 1 : (RATES[cur] || 1);
+    return { value: n * rate, text: m[0].trim() + (cur !== C.currency && RATES[cur] ? ` ≈ ${fmt(n * rate)} ${C.curSign}` : "") };
+  }
+  return null;
+}
+function pick(t, map) { for (const [val, words] of Object.entries(map || {})) if (words.some(w => t.includes(w))) return val; return null; }
+const parsers = {
+  budget: t => budget(t),
+  number: (t, s) => { const m = t.match(s.rx ? new RegExp(s.rx) : /(\d+)/); return m ? { value: +m[1], text: m[0] } : null; },
+  choice: (t, s) => { const v = pick(t, s.map); return v ? { value: v, text: (s.show && s.show[v]) || v } : null; },
+  text: (t, s, raw) => {
+    if (t.length < 2 || /\+?\d[\d\s()-]{7,}\d|@\w{3,}/.test(t)) return null;      // контакт — не ответ на вопрос
+    if (st.asked === s.key) return { value: t, text: raw.trim() };
+    const m = s.rx && String(raw).match(new RegExp(s.rx, "gi"));
+    return m ? { value: t, text: m.join(" ") } : null;
+  },
+};
+function readSlots(raw) {
+  const t = low(raw); const got = [];
+  for (const s of C.slots) {
+    if (st.slots[s.key]) continue;
+    const r = parsers[s.parse](t, s, raw);
+    if (r) { st.slots[s.key] = r; got.push(s.key); }
+  }
+  return got;
+}
+function readContact(raw) {
+  const ph = raw.match(/\+?\d[\d\s()-]{7,}\d/), tg = raw.match(/@[a-z0-9_]{4,}/i), em = raw.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
+  const c = (em && em[0]) || (ph && ph[0]) || (tg && tg[0]) || "";
+  if (c) { st.contact = c; const nm = raw.replace(c, "").replace(/[,.:;!]|меня зовут|я\b|это\b|мой|номер|телефон|почта|my name is|name|i am|i'm|this is|phone|whatsapp|hi|hello/gi, " ").trim().split(/\s+/)[0]; if (nm && /^[А-ЯA-Z][а-яa-z-]{1,}$/.test(nm)) st.name = nm; }
+  return !!c;
+}
+
+// ---------- ответы ----------
+function faq(raw) {   // до двух ответов на вопросы из сообщения, самые точные первыми
+  const t = low(raw);
+  const hit = C.faq.map(f => [f, f.k.filter(k => t.includes(k)).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  return hit.length ? { a: hit.filter(x => x[1] === hit[0][1]).slice(0, 2).map(x => x[0].a).join("\n\n") } : null;
+}
+function matches() {
+  let list = C.catalog.slice();
+  for (const s of C.slots) {
+    const v = st.slots[s.key]; if (!v || !s.filter) continue;
+    const f = s.filter;
+    list = list.filter(it => {
+      const x = it[f.field];
+      if (v.value == null) return true;
+      if (f.op === "le") return x == null || x <= v.value * (f.slack || 1.1);
+      if (f.op === "ge") return x == null || x >= v.value;
+      if (f.op === "in") return !x || (Array.isArray(x) ? x.includes(v.value) : x === v.value);
+      return true;
+    });
+  }
+  const b = st.slots.budget && st.slots.budget.value;
+  if (b) list.sort((a, z) => Math.abs((a.price ?? 1e15) - b) - Math.abs((z.price ?? 1e15) - b));
+  return list.slice(0, 3);
+}
+function nextSlot() { return C.slots.find(s => s.need && !st.slots[s.key]); }
+const enough = () => !nextSlot();
+
+function cards(list) {
+  return `<div class="cards">${list.map(it => `<a class="card" href="${/^https:/.test(it.url || "") ? esc(it.url) : "#"}" target="_blank" rel="noopener">
+    <b>${esc(it.title)}</b><span>${esc(it.sub || "")}</span>${it.priceText ? `<em>${esc(it.priceText)}</em>` : ""}</a>`).join("")}</div>`;
+}
+
+function reply(raw) {
+  const out = [];
+  if (st.done) { out.push(C.texts.after); return out; }
+  const hasC = readContact(raw);
+  if (st.shown && hasC) {
+    st.done = true;
+    out.push(C.texts.thanks.replace("{name}", st.name ? ", " + st.name : ""));
+    lead(); return out;
+  }
+  const f = faq(raw);
+  const got = readSlots(raw);
+  if (st.asked && st.asked !== "contact" && !got.includes(st.asked) && !f && !hasC && !st.slots[st.asked]) {
+    st.miss[st.asked] = (st.miss[st.asked] || 0) + 1;
+    if (st.miss[st.asked] >= 2) { st.slots[st.asked] = { value: null, text: raw.trim() }; got.push(st.asked); }
+  }
+  if (f) out.push(f.a);
+  if (/менеджер|человек|позвон|оператор|живой|manager|human|call me|operator|real person/.test(low(raw)) && !f) out.push(C.texts.human);
+  if (!st.shown && enough()) {
+    const m = matches();
+    st.shown = true;
+    if (m.length) out.push({ html: C.texts.found + cards(m) });
+    else out.push({ html: C.texts.none + cards(C.catalog.slice(0, 2)) });
+    if (st.contact) { st.done = true; out.push(C.texts.thanks.replace("{name}", st.name ? ", " + st.name : "")); }
+    else { out.push(C.texts.askContact); st.asked = "contact"; }
+  } else if (!st.shown) {
+    const n = nextSlot();
+    st.asked = n.key; out.push(got.length || f || out.length ? n.ask : (hasC ? (C.texts.contactSaved || "Записал ваш контакт.") : C.texts.clarify) + " " + n.ask); chips(n.chips);
+  } else if (!f && !hasC) out.push(C.texts.askContact);
+  lead();
+  return out;
+}
+
+// ---------- интерфейс ----------
+let busy = false;
+function bubble(who, content) {
+  const d = document.createElement("div");
+  d.className = "msg " + who;
+  if (content && content.html) d.innerHTML = content.html; else d.textContent = content;
+  if (who === "bot") { const u = UI[st.lang === "en" ? "en" : "ru"]; const s = document.createElement("small"); s.textContent = u.bot + (1 + Math.floor(Math.random() * 3)) + u.sec; d.prepend(s); }
+  $("#log").append(d); $("#log").scrollTop = 1e9;
+}
+function chips(list) {
+  $("#chips").innerHTML = (list || []).map(c => `<button type="button">${esc(c)}</button>`).join("");
+}
+async function send(text) {
+  text = String(text || "").trim(); if (!text || busy) return;
+  if (!st.lang && BASE.en) { st.lang = isEn(text) ? "en" : "ru"; C = langCfg(st.lang); }
+  busy = true; chips([]); bubble("me", text); st.log.push(text);
+  $("#q").value = "";
+  const typing = document.createElement("div"); typing.className = "msg bot typing"; typing.textContent = UI[st.lang === "en" ? "en" : "ru"].typing;
+  $("#log").append(typing); $("#log").scrollTop = 1e9;
+  await new Promise(r => setTimeout(r, 700 + Math.random() * 600));
+  typing.remove();
+  for (const r of reply(text)) { bubble("bot", r); await new Promise(r => setTimeout(r, 350)); }
+  busy = false;
+}
+function lead() {
+  const rows = C.slots.filter(s => st.slots[s.key]).map(s => [s.label, st.slots[s.key].text]);
+  if (st.name) rows.push(["Имя", st.name]);
+  if (st.contact) rows.push(["Контакт", st.contact]);
+  if (st.lang === "en") rows.push(["Язык", "английский — ассистент ответил по-английски"]);
+  const m = st.shown ? matches() : [];
+  $("#lead").innerHTML = rows.length ? `
+    <div class="lh"><b>${st.done ? "Новая заявка → менеджеру" : "Заявка собирается…"}</b><span>${st.done ? "передана" : "в процессе"}</span></div>
+    <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    ${m.length ? `<p class="lm">Показано клиенту: ${m.map(x => esc(x.title)).join(", ")}</p>` : ""}
+    <p class="lm">Первое сообщение клиента: «${esc(st.log[0] || "")}»</p>`
+    : `<p class="lm">Напишите что-нибудь в чат — здесь появится заявка, которую менеджер получит утром уже разобранной.</p>`;
+}
+function reset() {
+  Object.assign(st, { slots: {}, miss: {}, shown: false, contact: "", name: "", log: [], asked: null, done: false, lang: null }); C = BASE;
+  $("#log").innerHTML = ""; bubble("bot", C.texts.hello + (BASE.en ? "\n\nHello! You can also write in English." : "")); chips(C.starters); lead();
+}
+$("#f").addEventListener("submit", e => { e.preventDefault(); send($("#q").value); });
+$("#chips").addEventListener("click", e => { if (e.target.tagName === "BUTTON") send(e.target.textContent); });
+$("#tries").addEventListener("click", e => { if (e.target.tagName === "BUTTON") { reset(); send(e.target.textContent); } });
+$("#reset").addEventListener("click", reset);
+$("#tries").innerHTML = C.tries.concat((BASE.en && BASE.en.tries) || []).map(t => `<button type="button">${esc(t)}</button>`).join("");
+reset();
+}
+</script>
+</body>
+</html>
